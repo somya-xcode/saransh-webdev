@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #202923;
+  --color-pine: #243d31;
+  --color-cream: #f8f7f3;
+  --color-line: #dedfd7;
+  --color-muted: #58645b;
+  --color-celery: #e8efcf;
+  --font-display: Georgia, 'Times New Roman', serif;
+}
+
+:root { color: var(--color-ink); background: var(--color-cream); font-family: 'Segoe UI', system-ui, sans-serif; }
+body { margin: 0; min-width: 300px; }
+button:not(:disabled), select { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .58; }
+:focus-visible { outline: 2px solid #6a8258; outline-offset: 3px; }
+h1, h2, h3, p { overflow-wrap: anywhere; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1376px] px-4 sm:px-7 lg:px-12; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-pine px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#345645]; }
+  .btn-light { @apply border border-line bg-white text-pine hover:bg-celery; }
+  .icon-btn { @apply relative inline-flex size-11 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-celery; }
+  .text-link { @apply font-semibold text-pine underline decoration-[#a4b494] underline-offset-4 hover:decoration-pine; }
+  .field { @apply min-h-11 w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .panel { @apply rounded-lg border border-line bg-white p-4 sm:p-6; }
+  .eyebrow { @apply text-xs font-bold tracking-[.17em] uppercase text-muted; }
+  .title { @apply font-display text-4xl tracking-tight sm:text-5xl; }
+  .section-title { @apply font-display text-3xl tracking-tight sm:text-4xl; }
+  .pill { @apply inline-flex items-center gap-1 rounded-full bg-celery px-2.5 py-1 text-xs font-semibold text-pine; }
+  .product-grid { @apply grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
+}
